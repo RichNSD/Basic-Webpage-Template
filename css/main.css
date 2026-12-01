@@ -1,0 +1,286 @@
+/* ==========================================================================
+   Theme tokens
+   Light is the default; dark applies via the OS preference, or can be forced
+   with <html data-theme="dark"> / <html data-theme="light">.
+   ========================================================================== */
+:root {
+  color-scheme: light dark;
+
+  --color-bg:          hsl(220 20% 97%);
+  --color-surface:     hsl(0 0% 100%);
+  --color-text:        hsl(220 20% 15%);
+  --color-text-muted:  hsl(220 10% 40%);
+  --color-border:      hsl(220 15% 88%);
+  --color-accent:      hsl(42 95% 50%);
+  --color-accent-text: hsl(220 20% 10%);
+  --color-accent-hover: hsl(42 95% 44%);
+  --color-stripe-dark: hsl(220 20% 15%);
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius: 0.5rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --max-width: 40rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg:          hsl(220 20% 10%);
+    --color-surface:     hsl(220 18% 14%);
+    --color-text:        hsl(0 0% 85%);
+    --color-text-muted:  hsl(220 10% 62%);
+    --color-border:      hsl(220 15% 22%);
+    --color-accent:      hsl(42 95% 55%);
+    --color-accent-hover: hsl(42 95% 62%);
+    --color-stripe-dark: hsl(220 20% 6%);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg:          hsl(220 20% 10%);
+  --color-surface:     hsl(220 18% 14%);
+  --color-text:        hsl(0 0% 85%);
+  --color-text-muted:  hsl(220 10% 62%);
+  --color-border:      hsl(220 15% 22%);
+  --color-accent:      hsl(42 95% 55%);
+  --color-accent-hover: hsl(42 95% 62%);
+  --color-stripe-dark: hsl(220 20% 6%);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+
+/* ==========================================================================
+   Base / reset
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1, h2, h3 {
+  margin: 0 0 0.5em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+
+/* ==========================================================================
+   Header / footer
+   ========================================================================== */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem var(--gutter);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+
+.brand img {
+  height: 2rem;
+  width: auto;
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--color-text-muted);
+}
+
+.site-nav a:hover {
+  color: var(--color-text);
+}
+
+.site-footer {
+  padding: 1.5rem var(--gutter);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+
+/* ==========================================================================
+   Status pages (Under Construction / 404)
+   ========================================================================== */
+.status-page,
+.error-page {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 3rem var(--gutter);
+  text-align: center;
+}
+
+.status-page .inner,
+.error-page .inner {
+  width: 100%;
+  max-width: var(--max-width);
+}
+
+.status-page h1,
+.error-page h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.status-page p,
+.error-page p {
+  color: var(--color-text-muted);
+  font-size: 1.125rem;
+}
+
+.eyebrow {
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem !important;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent) !important;
+}
+
+.error-code {
+  margin-bottom: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: clamp(4rem, 18vw, 7rem) !important;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-accent) !important;
+}
+
+.caution-stripe {
+  height: 0.75rem;
+  max-width: 12rem;
+  margin: 0 auto 2rem;
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-accent) 0 0.75rem,
+    var(--color-stripe-dark) 0.75rem 1.5rem
+  );
+}
+
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.actions,
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+  color: var(--color-accent-text);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-text-muted);
+  color: var(--color-text);
+}
+
+
+/* ==========================================================================
+   Accessibility
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
